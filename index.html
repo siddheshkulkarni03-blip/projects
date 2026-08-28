@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddhesh Kulkarni | Curious Mind & Business Enthusiast</title>
+  <meta name="description" content="Personal portfolio of Siddhesh Kulkarni - Business Enthusiast, Reader, Singer, and Lifelong Learner on a mission to build something meaningful.">
+  
+  <!-- Google Fonts & System Font Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       CUSTOMIZATION GUIDE FOR SIDDHESH:
+       - You can change colors, social links, photo, or text directly below.
+       - Everything is designed for maximum clarity, contrast, and readability.
+       ========================================================================== */
+
+    :root {
+      /* High-Contrast Light Theme Palette */
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-navbar: rgba(255, 255, 255, 0.95);
+      
+      /* Solid, Razor-Sharp Black & Slate Typography */
+      --text-black: #000000;
+      --text-primary: #0f172a;       /* Deep obsidian black */
+      --text-secondary: #334155;     /* Dark charcoal slate */
+      --text-muted: #64748b;         /* Supporting slate */
+      
+      /* Crisp Borders & Cards */
+      --border-color: #cbd5e1;       /* Clear visible border */
+      --border-subtle: #e2e8f0;
+      --border-focus: #4f46e5;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.1);
+      
+      /* Brand Accents */
+      --accent-indigo: #4338ca;      /* Deep bold indigo */
+      --accent-blue: #0369a1;        /* Deep ocean blue */
+      --accent-amber: #b45309;       /* Dark amber */
+      --accent-rose: #be123c;        /* Deep rose */
+      --accent-emerald: #047857;     /* Deep forest emerald */
+      
+      /* Fonts */
+      --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --nav-height: 76px;
+      --container-max: 1140px;
+      
+      --transition: all 0.25s ease-in-out;
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      color-scheme: light;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Background Ambient Canvas (Always behind content) */
+    #ambient-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-blue));
+      z-index: 1002;
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-black);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 1.06rem;
+      line-height: 1.75;
+    }
+
+    /* Section Global */
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: var(--accent-indigo);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: var(--text-black);
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.12rem;
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(67, 56, 202, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #3730a3;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(67, 56, 202, 0.45);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-black);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-sm {
+      padding: 8px 18px;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      background: var(--bg-navbar);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-black);
+    }
+
+    .nav-logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(67, 56, 202, 0.3);
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-black);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-indigo);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-black);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-bottom: 2px solid var(--border-color);
+      padding: 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu .nav-link {
+      font-size: 1.1rem;
+      padding: 10px 0;
+      display: block;
+      color: var(--text-black);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-height) + 40px);
+      padding-bottom: 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .hero-badge-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-black);
+    }
+
+    .hero-title {
+      font-size: 4.2rem;
+      font-weight: 900;
+      line-height: 1.06;
+      margin-bottom: 16px;
+      color: var(--text-black);
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title span {
+      color: var(--accent-indigo);
+    }
+
+    .hero-subtitle {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .hero-description {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 34px;
+      max-width: 560px;
+      font-weight: 500;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .highlight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Hero Profile Card */
+    .profile-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .avatar-placeholder-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(67, 56, 202, 0.35);
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      font-weight: 900;
+      color: var(--text-black);
+    }
+
+    .profile-role {
+      font-size: 0.95rem;
+      color: var(--accent-indigo);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .profile-tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       ABOUT ME SECTION
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-narrative p {
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .about-narrative strong {
+      color: var(--text-black);
+      font-weight: 800;
+    }
+
+    .quote-box {
+      border-left: 5px solid var(--accent-indigo);
+      padding: 18px 24px;
+      background: #ffffff;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 24px 0;
+      font-style: italic;
+      color: var(--text-black);
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mindset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .mindset-item {
+      padding: 26px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .mindset-item:hover {
+      border-color: var(--accent-indigo);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .mindset-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .mindset-title {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+
+    .mindset-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       MY JOURNEY (TIMELINE)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      background: linear-gradient(180deg, #4338ca 0%, #0369a1 70%, #b45309 100%);
+      border-radius: 4px;
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 24px 40px;
+      box-sizing: border-box;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+      padding-right: 48px;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      text-align: left;
+      padding-left: 48px;
+    }
+
+    .timeline-node {
+      position: absolute;
+      top: 36px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--accent-indigo);
+      z-index: 2;
+      box-shadow: 0 0 8px rgba(67, 56, 202, 0.5);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-node {
+      right: -11px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-node {
+      left: -11px;
+    }
+
+    .timeline-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      border-color: var(--accent-indigo);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .timeline-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      background: #eef2ff;
+      color: var(--accent-indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .timeline-title {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+
+    .timeline-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       WHAT DRIVES ME (CORE PILLARS)
+       ========================================================================== */
+    .drivers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .driver-card {
+      padding: 36px 28px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .driver-card:hover {
+      border-color: var(--accent-indigo);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .driver-icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+    }
+
+    .driver-title {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+
+    .driver-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       BEYOND ACADEMICS (PASSIONS)
+       ========================================================================== */
+    .passions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .passion-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .passion-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-indigo);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .passion-icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .passion-name {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+
+    .passion-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .spotlight-box {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .spotlight-content {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .spotlight-avatar {
+      font-size: 2.4rem;
+    }
+
+    .spotlight-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      font-weight: 800;
+    }
+
+    .spotlight-quote {
+      font-size: 1.08rem;
+      color: var(--text-black);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       MY VISION SECTION
+       ========================================================================== */
+    .vision-card {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 60px 48px;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .vision-quote {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 24px;
+      color: var(--text-black);
+      letter-spacing: -0.025em;
+    }
+
+    .vision-text {
+      font-size: 1.18rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 740px;
+      margin: 0 auto 36px auto;
+      font-weight: 500;
+    }
+
+    .vision-pillars {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .vision-pillar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-black);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       CURRENTLY EXPLORING
+       ========================================================================== */
+    .exploring-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .exploring-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .exploring-item:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exploring-icon {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .exploring-name {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+
+    .exploring-tag {
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ==========================================================================
+       CONTACT SECTION
+       ========================================================================== */
+    .contact-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-info-title {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+      font-weight: 900;
+      color: var(--text-black);
+    }
+
+    .contact-info-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      color: var(--text-black);
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 800;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: #ffffff;
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
+      box-shadow: var(--shadow-sm);
+      transform: translateX(4px);
+    }
+
+    .social-icon-wrapper {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .email-copy-box {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: var(--radius-md);
+    }
+
+    .email-text {
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-indigo);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-black);
+      transition: var(--transition);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      border-color: var(--accent-indigo);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      color: var(--text-black);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent-indigo);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ffffff;
+      color: var(--text-black);
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--accent-indigo);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      padding: 48px 0 60px 0;
+      border-top: 2px solid var(--border-color);
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-quote {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+      max-width: 520px;
+    }
+
+    .footer-copy {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+      .hero-description {
+        margin: 0 auto 34px auto;
+      }
+      .hero-cta, .hero-highlights {
+        justify-content: center;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline::before {
+        left: 20px;
+      }
+      .timeline-item {
+        width: 100%;
+        padding-left: 60px !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+      }
+      .timeline-item:nth-child(even) {
+        left: 0;
+      }
+      .timeline-node {
+        left: 9px !important;
+        right: auto !important;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn {
+        display: none;
+      }
+      .nav-toggle {
+        display: block;
+      }
+      .hero-title {
+        font-size: 3rem;
+      }
+      .section-title {
+        font-size: 2.1rem;
+      }
+      .vision-quote {
+        font-size: 1.8rem;
+      }
+      .vision-card {
+        padding: 38px 22px;
+      }
+      .contact-card {
+        padding: 32px 22px;
+      }
+      .mindset-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Ambient Canvas (Rendered strictly behind) -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== */
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Siddhesh Kulkarni Home">
+        <div class="nav-logo-badge">SK</div>
+        <span class="nav-logo-text">Siddhesh Kulkarni</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#drivers" class="nav-link">What Drives Me</a></li>
+        <li><a href="#passions" class="nav-link">Passions</a></li>
+        <li><a href="#vision" class="nav-link">Vision</a></li>
+        <li><a href="#exploring" class="nav-link">Exploring</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Get In Touch</a>
+        <button class="nav-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" class="nav-link mobile-link">About Me</a>
+    <a href="#journey" class="nav-link mobile-link">My Journey</a>
+    <a href="#drivers" class="nav-link mobile-link">What Drives Me</a>
+    <a href="#passions" class="nav-link mobile-link">Passions</a>
+    <a href="#vision" class="nav-link mobile-link">Vision</a>
+    <a href="#exploring" class="nav-link mobile-link">Currently Exploring</a>
+    <a href="#contact" class="btn btn-primary mobile-link" style="margin-top: 10px; width: 100%;">Get In Touch</a>
+  </div>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== */
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            <span class="hero-badge-text">Management Studies & Aspiring Founder</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span>Siddhesh.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Curious mind. Business enthusiast. Reader. Singer. Always learning.
+          </p>
+
+          <p class="hero-description">
+            I am driven by a genuine desire to understand how businesses operate, how people think, and how transformative ideas convert into enduring, real-world value.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#journey" class="btn btn-primary">
+              <span>Explore My Journey</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <span class="highlight-pill">📚 Avid Reader</span>
+            <span class="highlight-pill">🎵 Vocalist & Singer</span>
+            <span class="highlight-pill">💡 Business Strategist</span>
+            <span class="highlight-pill">🚀 Lifelong Learner</span>
+          </div>
+        </div>
+
+        <div class="hero-profile-container">
+          <div class="profile-card">
+            <!-- [EDITABLE]: Replace avatar-placeholder with your photo:
+                 <img src="YOUR_PHOTO.jpg" alt="Siddhesh Kulkarni" class="avatar-img">
+            -->
+            <div class="avatar-wrapper">
+              <div class="avatar-placeholder">
+                <div class="avatar-placeholder-icon">SK</div>
+                <p style="color: var(--text-black); font-weight: 800; font-size: 1.05rem;">Siddhesh Kulkarni</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">[ Profile Photo Placeholder ]</p>
+              </div>
+            </div>
+
+            <h3 class="profile-name">Siddhesh Kulkarni</h3>
+            <p class="profile-role">Management & Business Enthusiast</p>
+            <div class="profile-tags">
+              <span class="mini-badge">Curiosity</span>
+              <span class="mini-badge">Strategy</span>
+              <span class="mini-badge">Music</span>
+              <span class="mini-badge">Leadership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         01. ABOUT ME SECTION
+         ========================================================================== -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 // Who I Am</span>
+          <h2 class="section-title">Beyond The Surface</h2>
+          <p class="section-subtitle">A natural curiosity about the forces that shape markets, people, and meaningful creations.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative">
+            <p>
+              I'm someone who doesn't just look at things as they are, but constantly asks <strong>why</strong> they are that way. From an early age, I found myself fascinated by the underlying mechanics of how the world functions.
+            </p>
+            <p>
+              Whether it's understanding how a small idea evolves into a market-defining enterprise, why certain melodies evoke profound emotions, or how human psychology dictates decision-making — I am energized by connecting dots across disciplines.
+            </p>
+
+            <div class="quote-box">
+              "True growth begins when you become more interested in understanding the world than in merely accepting it as it is."
+            </div>
+
+            <p>
+              Currently pursuing my studies in <strong>management and business</strong>, I am actively building the foundation to lead high-performing teams, navigate complex strategic landscapes, and eventually build something impactful of my own.
+            </p>
+          </div>
+
+          <div class="mindset-grid">
+            <div class="mindset-item">
+              <div class="mindset-icon">🔍</div>
+              <h4 class="mindset-title">Curiosity First</h4>
+              <p class="mindset-desc">Digging beneath the obvious to discover core mechanics and first principles.</p>
+            </div>
+            <div class="mindset-item">
+              <div class="mindset-icon">📊</div>
+              <h4 class="mindset-title">Strategic Mind</h4>
+              <p class="mindset-desc">Analyzing systems, organizational dynamics, and value creation models.</p>
+            </div>
+            <div class="mindset-item">
+              <div class="mindset-icon">🎼</div>
+              <h4 class="mindset-title">Artistic Balance</h4>
+              <p class="mindset-desc">Channeling emotional intelligence and harmony through vocal music.</p>
+            </div>
+            <div class="mindset-item">
+              <div class="mindset-icon">🌱</div>
+              <h4 class="mindset-title">Evolving Vision</h4>
+              <p class="mindset-desc">Relentlessly refining my habits, mindset, and future enterprise goals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         02. MY JOURNEY (TIMELINE)
+         ========================================================================== */
+    <section id="journey" class="journey-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 // The Path</span>
+          <h2 class="section-title">My Journey So Far</h2>
+          <p class="section-subtitle">Every chapter has shaped my curiosity, analytical perspective, and entrepreneurial spirit.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Milestone 1: School -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <span class="timeline-badge">Foundation</span>
+              <h3 class="timeline-title">School Years</h3>
+              <p class="timeline-desc">
+                Where the spark was lit. Developed strong academic discipline, a love for reading books, and an early passion for singing and musical expression.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 2: 12th Grade -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <span class="timeline-badge">Formative Step</span>
+              <h3 class="timeline-title">Higher Secondary (12th Grade)</h3>
+              <p class="timeline-desc">
+                A pivotal phase of sharpening analytical and critical thinking. Began exploring broader economic concepts and realized a strong calling toward commerce and management.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 3: Transition to Management -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <span class="timeline-badge">The Pivot</span>
+              <h3 class="timeline-title">Transition to Management & Business</h3>
+              <p class="timeline-desc">
+                Chose to steer my career deliberately toward business and organizational strategy. Discovered the thrill of understanding how leadership, marketing, and operations align to generate immense value.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 4: Current Journey -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <span class="timeline-badge" style="background: #e0f2fe; color: var(--accent-blue); border-color: #bae6fd;">Current Chapter</span>
+              <h3 class="timeline-title">Active Learning & Skill Building</h3>
+              <p class="timeline-desc">
+                Deepening formal business studies, studying real-world corporate case studies, absorbing mental models, and cultivating communication and leadership capabilities.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 5: Future Ambitions -->
+          <div class="timeline-item">
+            <div class="timeline-node"></div>
+            <div class="timeline-card">
+              <span class="timeline-badge" style="background: #fef3c7; color: var(--accent-amber); border-color: #fde68a;">The Horizon</span>
+              <h3 class="timeline-title">Future Ambitions & Entrepreneurship</h3>
+              <p class="timeline-desc">
+                Building a distinguished track record in strategic management, followed by founding a venture that solves meaningful problems and contributes sustainably to society.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         03. WHAT DRIVES ME
+         ========================================================================== -->
+    <section id="drivers" class="drivers-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 // Core Pillars</span>
+          <h2 class="section-title">What Drives Me</h2>
+          <p class="section-subtitle">The four guiding principles that fuel my everyday decisions, learning, and ambitions.</p>
+        </div>
+
+        <div class="drivers-grid">
+          <div class="driver-card">
+            <div class="driver-icon-box">🔍</div>
+            <h3 class="driver-title">Curiosity</h3>
+            <p class="driver-desc">
+              I like asking questions and understanding how things actually work under the hood. For me, "good enough" is just an invitation to understand things more deeply.
+            </p>
+          </div>
+
+          <div class="driver-card">
+            <div class="driver-icon-box">📊</div>
+            <h3 class="driver-title">Business & Strategy</h3>
+            <p class="driver-desc">
+              I am fascinated by how businesses are created, managed, and scaled. How vision translates into strategy, culture, and sustainable enterprise value.
+            </p>
+          </div>
+
+          <div class="driver-card">
+            <div class="driver-icon-box">📚</div>
+            <h3 class="driver-title">Lifelong Learning</h3>
+            <p class="driver-desc">
+              I enjoy exploring new subjects, multidisciplinary ideas, books, and emerging skills. Broad exposure turns into sharp intuition.
+            </p>
+          </div>
+
+          <div class="driver-card">
+            <div class="driver-icon-box">🚀</div>
+            <h3 class="driver-title">Relentless Growth</h3>
+            <p class="driver-desc">
+              I actively choose continuous self-iteration over complacency. Stepping outside the comfort zone is where true capability is forged.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         04. BEYOND ACADEMICS
+         ========================================================================== -->
+    <section id="passions" class="passions-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04 // Life & Passions</span>
+          <h2 class="section-title">Beyond Academics</h2>
+          <p class="section-subtitle">The pursuits that keep me grounded, creative, and endlessly inspired.</p>
+        </div>
+
+        <div class="passions-grid">
+          <div class="passion-card">
+            <span class="passion-icon">🎙️</span>
+            <h3 class="passion-name">Music & Singing</h3>
+            <p class="passion-desc">
+              Singing is my creative sanctuary. It teaches breath control, active listening, emotional depth, and the art of resonating with people.
+            </p>
+          </div>
+
+          <div class="passion-card">
+            <span class="passion-icon">📖</span>
+            <h3 class="passion-name">Reading & Mental Models</h3>
+            <p class="passion-desc">
+              From business biographies and economics to psychology and philosophy, books are the fastest way to acquire decades of wisdom.
+            </p>
+          </div>
+
+          <div class="passion-card">
+            <span class="passion-icon">💡</span>
+            <h3 class="passion-name">Thinking & Exploring Ideas</h3>
+            <p class="passion-desc">
+              Brainstorming, connecting disparate concepts, and testing assumptions about why markets, organizations, and people behave the way they do.
+            </p>
+          </div>
+
+          <div class="passion-card">
+            <span class="passion-icon">📈</span>
+            <h3 class="passion-name">Business Dynamics</h3>
+            <p class="passion-desc">
+              Keeping track of market shifts, zero-to-one startup narratives, strategic plays, and the nuances of effective organizational leadership.
+            </p>
+          </div>
+        </div>
+
+        <div class="spotlight-box">
+          <div class="spotlight-content">
+            <div class="spotlight-avatar">🎧</div>
+            <div>
+              <span class="spotlight-label">Current Thought Spotlight</span>
+              <p class="spotlight-quote">"The ultimate competitive advantage is the ability to learn faster than the world changes."</p>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-secondary btn-sm">Share A Book Or Song</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         05. MY VISION
+         ========================================================================== -->
+    <section id="vision" class="vision-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">05 // The Horizon</span>
+          <h2 class="section-title">My Vision</h2>
+        </div>
+
+        <div class="vision-card">
+          <h3 class="vision-quote">
+            "I don't just want a career. I want to build something meaningful."
+          </h3>
+          <p class="vision-text">
+            My long-term aspiration is not simply to climb corporate ladders, but to develop the judgment, leadership grit, and strategic acumen required to create enduring value. I aim to build ventures and initiatives that elevate communities, solve genuine friction, and leave a positive, lasting imprint on society.
+          </p>
+
+          <div class="vision-pillars">
+            <span class="vision-pillar-chip">✨ Sustainable Value Creation</span>
+            <span class="vision-pillar-chip">🤝 Human-Centric Leadership</span>
+            <span class="vision-pillar-chip">🌍 Positive Societal Impact</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         06. CURRENTLY EXPLORING
+         ========================================================================== -->
+    <section id="exploring" class="exploring-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">06 // In Focus</span>
+          <h2 class="section-title">Currently Exploring</h2>
+          <p class="section-subtitle">Key domains I am actively studying, practicing, and seeking mentorship in.</p>
+        </div>
+
+        <div class="exploring-grid">
+          <div class="exploring-item">
+            <div class="exploring-icon">💼</div>
+            <h4 class="exploring-name">Business & Management</h4>
+            <span class="exploring-tag">Core Domain</span>
+          </div>
+
+          <div class="exploring-item">
+            <div class="exploring-icon">🗣️</div>
+            <h4 class="exploring-name">Strategic Communication</h4>
+            <span class="exploring-tag">Influence & Clarity</span>
+          </div>
+
+          <div class="exploring-item">
+            <div class="exploring-icon">🤖</div>
+            <h4 class="exploring-name">Technology & AI</h4>
+            <span class="exploring-tag">Modern Productivity</span>
+          </div>
+
+          <div class="exploring-item">
+            <div class="exploring-icon">🚀</div>
+            <h4 class="exploring-name">Entrepreneurship</h4>
+            <span class="exploring-tag">Zero to One</span>
+          </div>
+
+          <div class="exploring-item">
+            <div class="exploring-icon">🧠</div>
+            <h4 class="exploring-name">Personal Development</h4>
+            <span class="exploring-tag">Habits & Mindset</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         07. CONTACT SECTION
+         ========================================================================== -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-card">
+            <div class="contact-grid">
+              <div class="contact-info">
+                <span class="section-tag">07 // Say Hello</span>
+                <h2 class="contact-info-title">Let's connect.</h2>
+                <p class="contact-info-desc">
+                  Whether you want to discuss business opportunities, share book recommendations, talk about music, or just exchange perspectives — my inbox is always open.
+                </p>
+
+                <div class="social-links">
+                  <!-- LinkedIn -->
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" id="link-linkedin">
+                    <div class="social-icon-wrapper">in</div>
+                    <span>Connect on LinkedIn</span>
+                  </a>
+
+                  <!-- Instagram -->
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" id="link-instagram">
+                    <div class="social-icon-wrapper">ig</div>
+                    <span>Follow on Instagram</span>
+                  </a>
+
+                  <!-- Email Box with Instant Copy -->
+                  <div class="email-copy-box">
+                    <span class="email-text" id="email-address-text">siddhesh@example.com</span>
+                    <button class="copy-btn" id="copy-email-btn" type="button">Copy Email</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message Form -->
+              <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                  <label for="name" class="form-label">Your Name</label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alex Morgan" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email" class="form-label">Your Email</label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="e.g. alex@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea id="message" name="message" class="form-textarea" placeholder="What's on your mind? Let's discuss an idea, business, or books..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                  <span>Send Message</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="nav-logo">
+        <div class="nav-logo-badge" style="width: 36px; height: 36px; font-size: 0.95rem;">SK</div>
+        <span class="nav-logo-text" style="font-size: 1.1rem;">Siddhesh Kulkarni</span>
+      </div>
+      <p class="footer-quote">
+        "Curious mind. Business enthusiast. Reader. Singer. Always learning."
+      </p>
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> Siddhesh Kulkarni. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <span style="font-size: 1.2rem;">✓</span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Initialize Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Scroll Progress Indicator & Active Nav Links
+    const scrollProgress = document.getElementById('scroll-progress');
+    const navLinks = document.querySelectorAll('.nav-links .nav-link');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      scrollProgress.style.width = scrolled + '%';
+
+      let currentSection = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+        if (winScroll >= sectionTop && winScroll < sectionTop + sectionHeight) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Mobile Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Toast Utility
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Copy Email to Clipboard
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const emailAddressText = document.getElementById('email-address-text');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = emailAddressText.textContent.trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast(`Email copied: ${email}`);
+        }).catch(() => {
+          showToast(`Email: ${email}`);
+        });
+      } else {
+        showToast(`Email: ${email}`);
+      }
+    });
+
+    // Demo Form Handling
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      showToast(`Thank you, ${name}! Your message was recorded.`);
+      document.getElementById('contact-form').reset();
+    }
+
+    // Background Canvas
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let width, height;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.3 + 0.1;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0) this.x = width;
+        if (this.x > width) this.x = 0;
+        if (this.y < 0) this.y = height;
+        if (this.y > height) this.y = 0;
+      }
+
+      draw() {
+        ctx.fillStyle = `rgba(67, 56, 202, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const particleCount = Math.min(Math.floor(width / 25), 45);
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    initParticles();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+  </script>
+</body>
+</html>
